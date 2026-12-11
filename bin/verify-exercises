@@ -73,7 +73,7 @@ for exercise_path in $exercises; do
             echo "Missing exercise file: $c"
             exit 1
         fi
-        cp -r "$exercise_path/$c" "$tmp_dir"
+        cp -R "$exercise_path/$c" "$tmp_dir"
     done
 
     cp "$repo/.tool-versions" "$tmp_dir"
@@ -96,7 +96,7 @@ for exercise_path in $exercises; do
             output=$(cat); 
             if [[ $? -eq 124 ]]; then 
                 echo "$exercise timed out" && exit 1; 
-            elif echo "$output" | grep -q "could not compile" || ! echo "$output" | grep -q "test result: ok\."; then 
+            elif grep -q "could not compile" <<< "$output" || ! grep -q "test result: ok\." <<< "$output"; then
                 # scarb prints error output just as if it was success output, so we need to grep the error
                 echo "$output" && exit 1; 
             fi; 
