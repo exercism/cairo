@@ -920,6 +920,15 @@
         "prerequisites": [],
         "difficulty": 6,
         "status": "deprecated"
+      },
+      {
+        "slug": "lucians-luscious-lasagna-old",
+        "name": "Lucian's Luscious Lasagna",
+        "uuid": "8302f8de-14d7-45dd-9a65-812bc1ed5464",
+        "practices": [],
+        "prerequisites": [],
+        "difficulty": 2,
+        "status": "deprecated"
       }
     ],
     "foregone": [
